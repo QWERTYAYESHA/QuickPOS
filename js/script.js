@@ -46,11 +46,25 @@
     /* ============================================================
        3. MOBILE HAMBURGER MENU
     ============================================================ */
+    const MOBILE_BREAKPOINT = 767;
+
+    function syncNavAccessibility() {
+        if (!navLinks) return;
+        const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
+        const isOpen = navLinks.classList.contains('open');
+        if (isMobile && !isOpen) {
+            navLinks.setAttribute('aria-hidden', 'true');
+        } else {
+            navLinks.removeAttribute('aria-hidden');
+        }
+    }
+
     function openMenu() {
         hamburger.classList.add('open');
         hamburger.setAttribute('aria-expanded', 'true');
         navLinks.classList.add('open');
         document.body.style.overflow = 'hidden'; // prevent background scroll
+        syncNavAccessibility();
     }
 
     function closeMenu() {
@@ -58,9 +72,12 @@
         hamburger.setAttribute('aria-expanded', 'false');
         navLinks.classList.remove('open');
         document.body.style.overflow = '';
+        syncNavAccessibility();
     }
 
     if (hamburger && navLinks) {
+        syncNavAccessibility();
+
         hamburger.addEventListener('click', function () {
             const isOpen = hamburger.classList.contains('open');
             if (isOpen) {
@@ -87,6 +104,15 @@
         navLinks.addEventListener('click', function (e) {
             if (e.target === navLinks) {
                 closeMenu();
+            }
+        });
+
+        // Auto-close mobile drawer when resizing up to tablet/desktop
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > MOBILE_BREAKPOINT && hamburger.classList.contains('open')) {
+                closeMenu();
+            } else {
+                syncNavAccessibility();
             }
         });
     }
