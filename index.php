@@ -367,7 +367,7 @@ if (isset($_GET['status'])) {
                     <li class="plan-feature excluded">Advanced analytics</li>
                     <li class="plan-feature excluded">API access</li>
                 </ul>
-                <a href="#contact" class="btn btn-outline btn-block">Get Started</a>
+                <a href="#contact" class="btn btn-outline btn-block" data-plan="Basic ($9/month)">Get Started</a>
             </div>
 
             <!-- Pro Plan (Recommended) -->
@@ -392,7 +392,7 @@ if (isset($_GET['status'])) {
                     <li class="plan-feature included">Basic API access</li>
                     <li class="plan-feature excluded">Custom integrations</li>
                 </ul>
-                <a href="#contact" class="btn btn-primary btn-block">Get Started</a>
+                <a href="#contact" class="btn btn-primary btn-block" data-plan="Pro ($19/month)">Get Started</a>
             </div>
 
             <!-- Enterprise Plan -->
@@ -416,7 +416,7 @@ if (isset($_GET['status'])) {
                     <li class="plan-feature included">Full API access</li>
                     <li class="plan-feature included">Custom integrations</li>
                 </ul>
-                <a href="#contact" class="btn btn-outline btn-block">Get Started</a>
+                <a href="#contact" class="btn btn-outline btn-block" data-plan="Enterprise ($49/month)">Get Started</a>
             </div>
 
         </div><!-- /.pricing-grid -->
