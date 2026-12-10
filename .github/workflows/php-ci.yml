@@ -13,7 +13,7 @@ on:
 
 jobs:
   php-syntax-check:
-    name: PHP Syntax Check
+    name: PHP Syntax Check & Automated Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -25,11 +25,15 @@ jobs:
         with:
           php-version: '8.4'
 
-      - name: Check index.php
-        run: php -l index.php
+      - name: Check PHP syntax across all PHP files
+        run: |
+          php -l index.php
+          php -l contact.php
+          php -l includes/contact_validation.php
+          php -l tests/ContactFormTest.php
 
-      - name: Check contact.php
-        run: php -l contact.php
+      - name: Run automated contact-form tests
+        run: php tests/ContactFormTest.php
 
       - name: CI completed
-        run: echo "All PHP syntax checks passed!"
+        run: echo "All PHP syntax checks and automated contact-form tests passed!"
