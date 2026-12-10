@@ -367,7 +367,7 @@ if (isset($_GET['status'])) {
                     <li class="plan-feature excluded">Advanced analytics</li>
                     <li class="plan-feature excluded">API access</li>
                 </ul>
-                <a href="#contact" class="btn btn-outline btn-block">Get Started</a>
+                <a href="#contact" class="btn btn-outline btn-block" data-plan="Basic ($9/month)">Get Started</a>
             </div>
 
             <!-- Pro Plan (Recommended) -->
@@ -392,7 +392,7 @@ if (isset($_GET['status'])) {
                     <li class="plan-feature included">Basic API access</li>
                     <li class="plan-feature excluded">Custom integrations</li>
                 </ul>
-                <a href="#contact" class="btn btn-primary btn-block">Get Started</a>
+                <a href="#contact" class="btn btn-primary btn-block" data-plan="Pro ($19/month)">Get Started</a>
             </div>
 
             <!-- Enterprise Plan -->
@@ -416,7 +416,7 @@ if (isset($_GET['status'])) {
                     <li class="plan-feature included">Full API access</li>
                     <li class="plan-feature included">Custom integrations</li>
                 </ul>
-                <a href="#contact" class="btn btn-outline btn-block">Get Started</a>
+                <a href="#contact" class="btn btn-outline btn-block" data-plan="Enterprise ($49/month)">Get Started</a>
             </div>
 
         </div><!-- /.pricing-grid -->
@@ -620,10 +620,17 @@ if (isset($_GET['status'])) {
     <!-- Bottom bar -->
     <div class="footer-bottom">
         <div class="container">
-            <p>© <?php echo date('Y'); ?> QuickPOS. All rights reserved. Built with ❤️ for BSCS students.</p>
+            <p>© <?php echo date('Y'); ?> QuickPOS. All rights reserved. — University SPM Semester Project.</p>
         </div>
     </div>
 </footer>
+
+<!-- Back to Top Button -->
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
 
 
 <!-- Main JavaScript -->

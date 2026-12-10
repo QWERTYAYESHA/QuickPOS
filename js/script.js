@@ -360,7 +360,56 @@
     }
 
     /* ============================================================
-       9. INITIALISE
+       9. BACK TO TOP BUTTON
+    ============================================================ */
+    const backToTopBtn = document.getElementById('backToTop');
+
+    function handleBackToTopVisibility() {
+        if (!backToTopBtn) return;
+        if (window.scrollY > 400) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    }
+
+    if (backToTopBtn) {
+        window.addEventListener('scroll', handleBackToTopVisibility, { passive: true });
+        handleBackToTopVisibility();
+
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    /* ============================================================
+       10. PRICING PLAN PRE-FILL FOR CONTACT FORM
+    ============================================================ */
+    const planButtons = document.querySelectorAll('[data-plan]');
+    const messageField = getInputElement('message');
+
+    if (planButtons.length && messageField) {
+        planButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const planName = this.getAttribute('data-plan');
+                const currentVal = messageField.value.trim();
+                const isAutoFilled = messageField.dataset.autofilled === 'true';
+
+                if (!currentVal || isAutoFilled) {
+                    messageField.value = "Hi QuickPOS team, I'm interested in the " + planName + ' plan and would like to get started.';
+                    messageField.dataset.autofilled = 'true';
+                    clearError('message');
+                }
+            });
+        });
+
+        messageField.addEventListener('input', function () {
+            messageField.dataset.autofilled = 'false';
+        });
+    }
+
+    /* ============================================================
+       11. INITIALISE
     ============================================================ */
     function init() {
         initScrollReveal();

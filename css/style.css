@@ -1604,7 +1604,47 @@ button {
 }
 
 /* =====================
-   15. FOCUS & ACCESSIBILITY
+   15. BACK TO TOP BUTTON
+===================== */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-btn);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition), filter var(--transition);
+    z-index: 950;
+}
+
+.back-to-top svg {
+    width: 20px;
+    height: 20px;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+    filter: brightness(1.12);
+    transform: translateY(-3px);
+}
+
+/* =====================
+   16. FOCUS & ACCESSIBILITY
 ===================== */
 :focus-visible {
     outline: 2px solid var(--purple);
