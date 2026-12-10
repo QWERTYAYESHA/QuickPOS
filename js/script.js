@@ -360,7 +360,30 @@
     }
 
     /* ============================================================
-       9. INITIALISE
+       9. BACK TO TOP BUTTON
+    ============================================================ */
+    const backToTopBtn = document.getElementById('backToTop');
+
+    function handleBackToTopVisibility() {
+        if (!backToTopBtn) return;
+        if (window.scrollY > 400) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    }
+
+    if (backToTopBtn) {
+        window.addEventListener('scroll', handleBackToTopVisibility, { passive: true });
+        handleBackToTopVisibility();
+
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    /* ============================================================
+       10. INITIALISE
     ============================================================ */
     function init() {
         initScrollReveal();

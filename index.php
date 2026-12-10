@@ -620,10 +620,17 @@ if (isset($_GET['status'])) {
     <!-- Bottom bar -->
     <div class="footer-bottom">
         <div class="container">
-            <p>© <?php echo date('Y'); ?> QuickPOS. All rights reserved. Built with ❤️ for BSCS students.</p>
+            <p>© <?php echo date('Y'); ?> QuickPOS. All rights reserved. — University SPM Semester Project.</p>
         </div>
     </div>
 </footer>
+
+<!-- Back to Top Button -->
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
 
 
 <!-- Main JavaScript -->
