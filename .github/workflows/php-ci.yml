@@ -1,0 +1,35 @@
+name: QuickPOS PHP CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  php-syntax-check:
+    name: PHP Syntax Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+
+      - name: Check index.php
+        run: php -l index.php
+
+      - name: Check contact.php
+        run: php -l contact.php
+
+      - name: CI completed
+        run: echo "All PHP syntax checks passed!"
